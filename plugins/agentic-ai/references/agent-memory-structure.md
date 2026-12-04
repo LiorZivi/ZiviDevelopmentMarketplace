@@ -1,6 +1,6 @@
 # Agent memory structure
 
-The single source of truth for how a repo lays out its `agent-memory\` folder. The agentic-ai plugin's instructions (`agent-memory-read`, `agent-memory-store`, `docs`) and skills (`agent-memory-summary`, `agent-memory-summary-drift`, `agent-memory-init`) all follow this document. It is generic: the example topics, teams, and bot groups below are illustrative, and each repo fills in its own.
+The single source of truth for how a repo lays out its `agent-memory\` folder. The agentic-ai plugin's instructions (`agent-memory-read`, `agent-memory-store`, `agent-memory-write`) and skills (`agent-memory-summary`, `agent-memory-summary-drift`, `agent-memory-init`) all follow this document. It is generic: the example topics, teams, and bot groups below are illustrative, and each repo fills in its own.
 
 ## The tree
 
@@ -70,7 +70,7 @@ Start here. Follow every row whose When to read matches your task, and only thos
 
 | Area | Entry point | What it holds | When to read |
 |------|-------------|---------------|--------------|
-| Knowledge base | [knowledge-base/index.md](./knowledge-base/index.md) | Current facts (what is true now) about the product, production resources and identities, accounts, and channels. | Before work that depends on current facts the code does not state. |
+| Knowledge base | [knowledge-base/index.md](./knowledge-base/index.md) | Current facts (what is true now) about the product, production resources and identities, accounts, and channels. | Before production work (investigations, deployments, configuration changes) and any work that depends on current facts the code does not state. |
 | Design memory | [design/index.md](./design/index.md) | Design summaries of shipped features, and notes on past decisions and their reasons. | Before planning or changing code. |
 | Bots | [bots/index.md](./bots/index.md) | Rules, routines, and state of the automated bots. | When work involves the bots or their output. |
 | Outside memory in repo | [outside-memory-in-repo/index.md](./outside-memory-in-repo/index.md) | Other repo folders outside agent-memory: reports, marketing material, experiments, human docs, media. | When the task needs material from those folders. |

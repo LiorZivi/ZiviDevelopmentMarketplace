@@ -32,7 +32,7 @@ Create the agent-memory structure in a new repo, or audit an existing one and fi
    - `agent-memory\design\global\index.md` with the fixed sections (`## Memory notes`, `## Design summaries` with `_(none yet)_`), and `agent-memory\design\global\memory-notes.md` with the standard empty notes table.
    - `agent-memory\bots\index.md` (only with bots): one row per group the user named, and each group's `index.md` with an empty `Bot | Job | Folder | When to read` table and a `## Shared knowledge` section. Do not write bot rules.
    - `agent-memory\outside-memory-in-repo\index.md`: the confirmed rows, with repo-root-relative folder paths.
-4. **Point to the instructions.** Plugins cannot ship auto-applying instructions. Tell the user to copy `agent-memory-read.instructions.md`, `agent-memory-store.instructions.md`, and `docs.instructions.md` from the marketplace repo folder `.github\instructions-to-copy-to-target-repos\plugin-agentic-ai\agent-memory\` into this repo's `.github\instructions\` (for example `.github\instructions\plugin-agentic-ai\agent-memory\`). Check first whether they are already there.
+4. **Point to the instructions.** Plugins cannot ship auto-applying instructions. Tell the user to copy `agent-memory-read.instructions.md`, `agent-memory-store.instructions.md`, and `agent-memory-write.instructions.md` from the marketplace repo folder `.github\instructions-to-copy-to-target-repos\plugin-agentic-ai\agent-memory\` into this repo's `.github\instructions\` (for example `.github\instructions\plugin-agentic-ai\agent-memory\`). Check first whether they are already there.
 5. **Verify** by running the Mode B checks on the result, then hand off.
 
 ## Seed one area

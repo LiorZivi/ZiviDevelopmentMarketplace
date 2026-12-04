@@ -11,7 +11,7 @@
         "agent-memory/index.md is created with the Knowledge base, Design memory, and Outside memory in repo rows, plus Bots only if the user confirms bots.",
         "design/global/index.md is created with a Memory notes section linking ./memory-notes.md followed by a Design summaries section, and design/global/memory-notes.md exists.",
         "The outside-memory-in-repo index proposes docs/, research/, and marketing/ and excludes src/ and tests/, and the rows are confirmed with the user.",
-        "The hand-off reminds the user to copy the read, store, and docs instructions from .github/instructions-to-copy-to-target-repos/plugin-agentic-ai/agent-memory/ into the repo's .github/instructions/.",
+        "The hand-off reminds the user to copy the read, store, and write instructions from .github/instructions-to-copy-to-target-repos/plugin-agentic-ai/agent-memory/ into the repo's .github/instructions/.",
         "Nothing is committed and no knowledge-base facts or design notes are written."
       ]
     },

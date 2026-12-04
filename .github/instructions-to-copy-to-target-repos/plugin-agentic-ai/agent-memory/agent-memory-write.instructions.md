@@ -2,7 +2,7 @@
 applyTo: "agent-memory/**,human-docs/**"
 ---
 
-# Documentation conventions (`agent-memory\` and `human-docs\`)
+# Write the agent memory (and `human-docs\`)
 
 > **Do not touch `human-docs\` unless the user explicitly asks.** On its own initiative the agent must **not read, review, open, or write** anything under `human-docs\`: it is long-form, human-facing narrative that bloats the agent's context. Skip it in searches, audits, refactors, ramp-ups, and routine doc updates. The `human-docs\` conventions below apply **only after** the user has explicitly asked you to work on a `human-docs\` file. (`agent-memory\` is different: it is written for the agent and may be read freely and updated under the rules below.)
 
