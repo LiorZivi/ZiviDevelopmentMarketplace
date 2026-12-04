@@ -1,6 +1,6 @@
 # Agent memory structure
 
-The single source of truth for how a repo lays out its `agent-memory\` folder. The agentic-ai plugin's instructions (`agent-memory-read`, `agent-memory-store`, `agent-memory-write`) and skills (`agent-memory-summary`, `agent-memory-summary-drift`, `agent-memory-init`) all follow this document. It is generic: the example topics, teams, and bot groups below are illustrative, and each repo fills in its own.
+The single source of truth for how a repo lays out its `agent-memory\` folder. The agentic-ai plugin's instructions (`agent-memory-read`, `agent-memory-notes-write`, `agent-memory-write`) and skills (`agent-memory-summary`, `agent-memory-summary-drift`, `agent-memory-init`) all follow this document. It is generic: the example topics, teams, and bot groups below are illustrative, and each repo fills in its own.
 
 ## The tree
 
@@ -117,7 +117,7 @@ One subfolder per topic. A topic may have sub-topics, each a subfolder with its 
 
 ## Design memory: `agent-memory\design\`
 
-Design memory stays **why** only: decisions and their reasons, rejected alternatives, constraints, and non-goals. The eligibility gate in `agent-memory-store` applies to every note.
+Design memory stays **why** only: decisions and their reasons, rejected alternatives, constraints, and non-goals. The eligibility gate in `agent-memory-notes-write` applies to every note.
 
 ### Design index
 
@@ -229,7 +229,7 @@ Typical rows: research reports, marketing material, experiments, human docs, and
 | Area | Who edits | How |
 |------|-----------|-----|
 | `knowledge-base\` | The owner, or an agent with the owner's approval | Propose the exact change; apply it only after approval. Bots read it but never edit it. |
-| `design\` | Agents, with the user's approval | Notes through `agent-memory-store`; summaries through `agent-memory-summary`; architecture fixes through `agent-memory-summary-drift`. |
+| `design\` | Agents, with the user's approval | Notes through `agent-memory-notes-write`; summaries through `agent-memory-summary`; architecture fixes through `agent-memory-summary-drift`. |
 | `bots\<group>\<bot>\` | That bot | The only place a bot may merge changes. |
 | `bots\<group>\Shared\` and every `index.md` | The owner, or an agent with the owner's approval | Bots may propose changes; the owner merges them. |
 | `outside-memory-in-repo\index.md` | The owner, or an agent with approval | Update a row when a listed folder is added, renamed, or removed. |
@@ -239,7 +239,7 @@ A bot may merge changes only to its own folder. `Shared\`, every index, `knowled
 ## How memory is read and captured
 
 - **Read** (`agent-memory-read` instruction): start at the main map; follow the rows whose When to read matches. For design, read `design\index.md`, always `design\global\`, then each area the task touches: its Memory notes (all rows, apply the matching ones), then the matching summaries, then the optional core docs. For facts, read `knowledge-base\index.md`, then the topic index, then only the matching files, and verify code-defined facts against the code.
-- **Capture notes** (`agent-memory-store` instruction): grade signals, ask before saving, then write the approved row to the owning area's `design\<area>\memory-notes.md` (org-wide notes to `design\global\memory-notes.md`). Creating a notes file also adds the area index's **Memory notes** section if missing.
+- **Capture notes** (`agent-memory-notes-write` instruction): grade signals, ask before saving, then write the approved row to the owning area's `design\<area>\memory-notes.md` (org-wide notes to `design\global\memory-notes.md`). Creating a notes file also adds the area index's **Memory notes** section if missing.
 - **Record summaries** (`agent-memory-summary` skill): write `Summary_<name>.md` into `design\<team>\`, `design\cross-team\`, or `design\global\`, and upsert its row in the **Design summaries** section of each owning area index.
 - **Update facts**: knowledge-base changes are owner-approved fact updates, not notes.
 - **Scaffold or repair** (`agent-memory-init` skill): create this structure in a new repo, or audit an existing one and fix gaps with approval.

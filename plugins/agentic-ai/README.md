@@ -25,7 +25,7 @@ Re-validates one committed design summary against the current code and reports w
 ### agent-memory-init
 Scaffolds the agent-memory structure in a new repo (main map, knowledge-base, design, bots, and outside-memory-in-repo indexes), or audits an existing `agent-memory\` folder and repairs gaps with your approval: folders without an index, indexes missing from their parent, broken relative links, design indexes missing required sections, notes stored in the knowledge base, and older layouts. Structure only: it never writes facts, notes, or summaries.
 
-> **Ambient companions (instructions, not skills):** `agent-memory-read` (read the memory before you work), `agent-memory-store` (capture durable notes as you work), and `agent-memory-write` (writing conventions for `agent-memory\`) ship as instruction files — see **Always-on agent-memory instructions** below.
+> **Ambient companions (instructions, not skills):** `agent-memory-read` (read the memory before you work), `agent-memory-notes-write` (capture durable notes as you work), and `agent-memory-write` (writing conventions for `agent-memory\`) ship as instruction files — see **Always-on agent-memory instructions** below.
 
 ## Agent memory structure
 
@@ -127,10 +127,10 @@ trigger pr-explainer for PR 41
 
 ## Always-on agent-memory instructions (optional)
 
-`agent-memory-read`, `agent-memory-store`, and `agent-memory-write` ship as **instructions**, not skills — so they apply **automatically** rather than being invoked. To use them, copy these files into a target repo's `.github\instructions\` (for example `.github\instructions\plugin-agentic-ai\agent-memory\`):
+`agent-memory-read`, `agent-memory-notes-write`, and `agent-memory-write` ship as **instructions**, not skills — so they apply **automatically** rather than being invoked. To use them, copy these files into a target repo's `.github\instructions\` (for example `.github\instructions\plugin-agentic-ai\agent-memory\`):
 
 - `agent-memory-read.instructions.md` — start at `agent-memory\index.md` and follow the matching rows: design memory (each area's memory notes, then matching summaries) before planning or changing code, the knowledge base for current facts, and the bots and outside-memory indexes when relevant
-- `agent-memory-store.instructions.md` — grade signals and capture durable notes into the owning area's `design\<area>\memory-notes.md` (org-wide notes in `design\global\`), with knowledge-base edits kept as owner-approved fact updates
+- `agent-memory-notes-write.instructions.md` — grade signals and capture durable notes into the owning area's `design\<area>\memory-notes.md` (org-wide notes in `design\global\`), with knowledge-base edits kept as owner-approved fact updates
 - `agent-memory-write.instructions.md` — conventions for writing `agent-memory\` docs, a compact version of the structure, and the rule to leave `human-docs\` alone unless asked
 
 They live in this marketplace repo under `.github\instructions-to-copy-to-target-repos\plugin-agentic-ai\agent-memory\`. The read and store instructions apply repo-wide (`applyTo: "**"`); the docs instruction applies to `agent-memory/**` and `human-docs/**`. Plugins can't ship auto-applying instructions, so a `/plugin install` delivers the **skills** (`architect`, `simplified-architect`, `ramp-up`, `pr-explainer`, `agent-memory-summary`, `agent-memory-summary-drift`, `agent-memory-init`); copying these instruction files is the manual, opt-in step for the read/store behaviors. `agent-memory-init` reminds you to do it when it scaffolds a repo.

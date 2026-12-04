@@ -1,6 +1,6 @@
 ---
 name: agent-memory-init
-description: "Scaffold the agent-memory structure in a repo that has none (the main map plus the knowledge-base, design, bots, and outside-memory-in-repo indexes), or audit an existing agent-memory folder against that structure and repair gaps with approval: folders without an index, indexes missing from their parent, broken relative links, design indexes missing their required sections, notes stored in the knowledge base, and older layouts. Use whenever someone wants to set up, initialize, bootstrap, or scaffold agent memory, add a design area, or check, audit, lint, or fix the memory layout, e.g. 'set up agent memory in this repo', 'init the agent-memory folder', 'audit the memory structure', 'are all memory indexes linked', 'repair the agent-memory indexes'. Do not use it to write design summaries (agent-memory-summary), capture memory notes (the agent-memory-store instruction), check a summary against code (agent-memory-summary-drift), or write knowledge-base facts."
+description: "Scaffold the agent-memory structure in a repo that has none (the main map plus the knowledge-base, design, bots, and outside-memory-in-repo indexes), or audit an existing agent-memory folder against that structure and repair gaps with approval: folders without an index, indexes missing from their parent, broken relative links, design indexes missing their required sections, notes stored in the knowledge base, and older layouts. Use whenever someone wants to set up, initialize, bootstrap, or scaffold agent memory, add a design area, or check, audit, lint, or fix the memory layout, e.g. 'set up agent memory in this repo', 'init the agent-memory folder', 'audit the memory structure', 'are all memory indexes linked', 'repair the agent-memory indexes'. Do not use it to write design summaries (agent-memory-summary), capture memory notes (the agent-memory-notes-write instruction), check a summary against code (agent-memory-summary-drift), or write knowledge-base facts."
 ---
 
 # Agent Memory Init
@@ -32,7 +32,7 @@ Create the agent-memory structure in a new repo, or audit an existing one and fi
    - `agent-memory\design\global\index.md` with the fixed sections (`## Memory notes`, `## Design summaries` with `_(none yet)_`), and `agent-memory\design\global\memory-notes.md` with the standard empty notes table.
    - `agent-memory\bots\index.md` (only with bots): one row per group the user named, and each group's `index.md` with an empty `Bot | Job | Folder | When to read` table and a `## Shared knowledge` section. Do not write bot rules.
    - `agent-memory\outside-memory-in-repo\index.md`: the confirmed rows, with repo-root-relative folder paths.
-4. **Point to the instructions.** Plugins cannot ship auto-applying instructions. Tell the user to copy `agent-memory-read.instructions.md`, `agent-memory-store.instructions.md`, and `agent-memory-write.instructions.md` from the marketplace repo folder `.github\instructions-to-copy-to-target-repos\plugin-agentic-ai\agent-memory\` into this repo's `.github\instructions\` (for example `.github\instructions\plugin-agentic-ai\agent-memory\`). Check first whether they are already there.
+4. **Point to the instructions.** Plugins cannot ship auto-applying instructions. Tell the user to copy `agent-memory-read.instructions.md`, `agent-memory-notes-write.instructions.md`, and `agent-memory-write.instructions.md` from the marketplace repo folder `.github\instructions-to-copy-to-target-repos\plugin-agentic-ai\agent-memory\` into this repo's `.github\instructions\` (for example `.github\instructions\plugin-agentic-ai\agent-memory\`). Check first whether they are already there.
 5. **Verify** by running the Mode B checks on the result, then hand off.
 
 ## Seed one area
@@ -75,5 +75,5 @@ List every file created, moved, or edited, the remaining findings, and (in Mode 
 
 - Never overwrite an existing file; add missing sections or rows in place.
 - Never invent teams, topics, bots, folders, or descriptions. Propose, then confirm with the user.
-- Never write knowledge-base facts, design notes, design summaries, or bot rules. Those belong to the owner, the `agent-memory-store` instruction, the `agent-memory-summary` skill, and the bots.
+- Never write knowledge-base facts, design notes, design summaries, or bot rules. Those belong to the owner, the `agent-memory-notes-write` instruction, the `agent-memory-summary` skill, and the bots.
 - Keep each index describing only the kind of content of its children, so later additions update only the immediate parent index.
