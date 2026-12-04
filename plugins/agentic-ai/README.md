@@ -17,12 +17,33 @@ Workspace-grounded onboarding skill that produces a markdown explainer plus matc
 Analyzes an Azure DevOps/GitHub pull request, branch diff, commit range, or local staged/unstaged change and creates a standalone HTML walkthrough. Every explainer uses the same reviewer-friendly structure: evidence when available, simplified before/after flows, detailed UML sequence diagrams, red problem highlights, green fix highlights, changed-file explanations, and proof of the fix.
 
 ### agent-memory-summary
-Records a finished or shipped change as one durable `Summary_<name>.md` entry in a team's memory under `agent-memory/<team>/`, in a fixed spec+plan format. Works from an `/architect` design (`spec.md` + `plan.md`) or straight from a code change (working-tree edits, a PR, or a commit range vs `main`). Files single-team, cross-team, and org-wide (`global`) summaries, registers them in the team index, and leaves everything uncommitted for the same PR as the code.
+Records a finished or shipped change as one durable `Summary_<name>.md` entry in a team's design memory under `agent-memory\design\<team>\`, in a fixed spec+plan format. Works from an `/architect` design (`spec.md` + `plan.md`) or straight from a code change (working-tree edits, a PR, or a commit range vs `main`). Files single-team, cross-team (`design\cross-team\`), and org-wide (`design\global\`) summaries, registers them in the **Design summaries** section of each owning area index, seeds a missing team area (after you confirm its name), and leaves everything uncommitted for the same PR as the code.
 
 ### agent-memory-drift
 Re-validates one committed design summary against the current code and reports whether the code has drifted from the recorded design — classified as **architecture drift** (the design notes are stale) or **spec drift** (the code no longer meets the intent), with cited evidence. Human-gated: never commits, never opens a PR, and never edits the spec half on its own. Shares one compare engine with `agent-memory-summary`.
 
-> **Ambient companions (instructions, not skills):** `agent-memory-read` (read the memory before you work) and `agent-memory-store` (capture durable notes as you work) ship as always-on instruction files — see **Always-on agent-memory instructions** below.
+### agent-memory-init
+Scaffolds the agent-memory structure in a new repo (main map, knowledge-base, design, bots, and outside-memory-in-repo indexes), or audits an existing `agent-memory\` folder and repairs gaps with your approval: folders without an index, indexes missing from their parent, broken relative links, design indexes missing required sections, notes stored in the knowledge base, and older layouts. Structure only: it never writes facts, notes, or summaries.
+
+> **Ambient companions (instructions, not skills):** `agent-memory-read` (read the memory before you work), `agent-memory-store` (capture durable notes as you work), and `docs` (writing conventions for `agent-memory\`) ship as instruction files — see **Always-on agent-memory instructions** below.
+
+## Agent memory structure
+
+All agent-memory skills and instructions share one layout, defined in [`references/agent-memory-structure.md`](references/agent-memory-structure.md):
+
+```
+agent-memory/
+├── index.md                  # main map: exactly four rows
+├── knowledge-base/           # current facts the code cannot express, one folder per topic
+├── design/                   # why: global/, <team>/ (index, memory notes, summaries), cross-team/
+├── bots/                     # bot groups, each bot's rules.md, shared knowledge
+└── outside-memory-in-repo/   # index of other repo folders agents may need
+```
+
+- Every folder that holds memory has its own `index.md`, linked from its parent. An index describes only the kind of content of its children, so adding a topic, team, bot, or folder updates only its immediate parent index, never the main map.
+- The **knowledge base** holds current facts the repo cannot express and links to code for anything the code defines. Only the owner edits it, or an agent with the owner's approval.
+- The **design memory** holds the why: design summaries and memory notes. Every design area index has the sections **Memory notes**, optional **Core docs**, and **Design summaries**, in that order.
+- **Bots** merge changes only to their own folder; shared files, indexes, the knowledge base, and the design memory are merged by the owner.
 
 ## Prerequisites
 
@@ -79,7 +100,14 @@ trigger pr-explainer for PR 41
 ### agent-memory-drift — check a design summary against the code
 
 ```
-/zivi-development-marketplace:agent-memory-drift check agent-memory/platform/Summary_RetryBudget.md for drift
+/zivi-development-marketplace:agent-memory-drift check agent-memory/design/platform/Summary_RetryBudget.md for drift
+```
+
+### agent-memory-init — scaffold or repair the memory structure
+
+```
+/zivi-development-marketplace:agent-memory-init set up agent memory in this repo
+/zivi-development-marketplace:agent-memory-init audit the agent-memory structure
 ```
 
 ## What it produces
@@ -93,18 +121,19 @@ trigger pr-explainer for PR 41
 | `ramp-up` markdown | `./output/ramp-up/{Topic}.md` | Workspace + (optional) bluebird MCP |
 | `ramp-up` presentation | `./output/ramp-up/{Topic}.pptx` | Python 3 |
 | `pr-explainer` standalone HTML | `./output/{ChangeName}-PR-Explainer.html` | Python 3 recommended |
-| `agent-memory-summary` record | `agent-memory/<team>/Summary_<name>.md` (+ `index.md` row) | Nothing |
+| `agent-memory-summary` record | `agent-memory\design\<team>\Summary_<name>.md` (+ `index.md` row) | Nothing |
 | `agent-memory-drift` report | Drift verdict in chat (+ optional staged architecture-section edit) | Nothing |
+| `agent-memory-init` scaffold or audit | `agent-memory\` indexes (scaffold), or an audit table in chat (+ approved fixes) | Nothing |
 
 ## Always-on agent-memory instructions (optional)
 
-`agent-memory-read` and `agent-memory-store` ship as **instructions**, not skills — so they apply **automatically, repo-wide** rather than being invoked. To use them, copy these files into a target repo's `.github/instructions/`:
+`agent-memory-read`, `agent-memory-store`, and `docs` ship as **instructions**, not skills — so they apply **automatically** rather than being invoked. To use them, copy these files into a target repo's `.github\instructions\` (for example `.github\instructions\plugin-agentic-ai\agent-memory\`):
 
-- `agent-memory-read.instructions.md` — read the design memory before planning or changing code
-- `agent-memory-store.instructions.md` — grade signals and capture durable notes during work
-- `docs.instructions.md` — conventions for writing `agent-memory/` docs
+- `agent-memory-read.instructions.md` — start at `agent-memory\index.md` and follow the matching rows: design memory (each area's memory notes, then matching summaries) before planning or changing code, the knowledge base for current facts, and the bots and outside-memory indexes when relevant
+- `agent-memory-store.instructions.md` — grade signals and capture durable notes into the owning area's `design\<area>\memory-notes.md` (org-wide notes in `design\global\`), with knowledge-base edits kept as owner-approved fact updates
+- `docs.instructions.md` — conventions for writing `agent-memory\` docs, a compact version of the structure, and the rule to leave `human-docs\` alone unless asked
 
-They live in this marketplace repo under `.github/instructions-to-copy-to-target-repos/plugin-agentic-ai/agent-memory/` and apply repo-wide (`applyTo: "**"`). Plugins can't ship auto-applying instructions, so a `/plugin install` delivers the **skills** (`architect`, `simplified-architect`, `ramp-up`, `pr-explainer`, `agent-memory-summary`, `agent-memory-drift`); copying these instruction files is the manual, opt-in step for the read/store behaviors.
+They live in this marketplace repo under `.github\instructions-to-copy-to-target-repos\plugin-agentic-ai\agent-memory\`. The read and store instructions apply repo-wide (`applyTo: "**"`); the docs instruction applies to `agent-memory/**` and `human-docs/**`. Plugins can't ship auto-applying instructions, so a `/plugin install` delivers the **skills** (`architect`, `simplified-architect`, `ramp-up`, `pr-explainer`, `agent-memory-summary`, `agent-memory-drift`, `agent-memory-init`); copying these instruction files is the manual, opt-in step for the read/store behaviors. `agent-memory-init` reminds you to do it when it scaffolds a repo.
 
 ## Structure
 
@@ -132,6 +161,10 @@ agentic-ai/
 │   │   └── references/
 │   │       ├── compare-summary-to-code.md
 │   │       └── verdict-report-template.md
+│   ├── agent-memory-init/
+│   │   ├── SKILL.md
+│   │   └── evals/
+│   │       └── evals.json
 │   ├── pr-explainer/
 │   │   ├── SKILL.md
 │   │   ├── assets/
@@ -146,6 +179,7 @@ agentic-ai/
 │       ├── SKILL.md
 │       └── output-template.md
 ├── references/
+│   ├── agent-memory-structure.md
 │   ├── plan-guidance.md
 │   └── spec-guidance.md
 ├── scripts/

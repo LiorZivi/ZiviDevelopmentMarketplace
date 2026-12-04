@@ -4,6 +4,8 @@ applyTo: "agent-memory/**,human-docs/**"
 
 # Documentation conventions (`agent-memory\` and `human-docs\`)
 
+> **Do not touch `human-docs\` unless the user explicitly asks.** On its own initiative the agent must **not read, review, open, or write** anything under `human-docs\`: it is long-form, human-facing narrative that bloats the agent's context. Skip it in searches, audits, refactors, ramp-ups, and routine doc updates. The `human-docs\` conventions below apply **only after** the user has explicitly asked you to work on a `human-docs\` file. (`agent-memory\` is different: it is written for the agent and may be read freely and updated under the rules below.)
+
 When writing or editing any doc under `agent-memory\` or `human-docs\`:
 
 - **Always reference files and folders by their full path from the project root.** Example: write `src\<module>\<area>\<file>.ext`, not `<file>.ext`, not `<area>\<file>.ext`, and not a language's dotted/module form. A reader must be able to copy the path and find the file without guessing where it lives.
@@ -13,6 +15,26 @@ When writing or editing any doc under `agent-memory\` or `human-docs\`:
 - **Exceptions — keep these as written:**
   - Genuine code identifiers: entry-point literals and real `import` / `from ... import` (or equivalent) statements inside code blocks.
   - Real shell invocations of a tool, e.g. `<tool> run --json`.
-  - Markdown link targets `[text](path)` must stay forward-slash (they are URLs).
+  - Markdown link targets `[text](path)` must stay forward-slash (they are URLs). Links between memory files are relative, e.g. `./design/index.md`.
   - ASCII tree diagrams may keep forward-slash directory indicators.
-- **The split is by audience:** `agent-memory\` is written to be read by the **coding agent** (keep it short and high-signal); `human-docs\` is written to be read by **humans** (may be narrative). When behavior changes, update `agent-memory\` and the README so the agent's context stays accurate; update `human-docs\` when a human asks.
+
+**The split is by audience:** `agent-memory\` is written to be read by the **coding agent** (keep it short and high-signal); `human-docs\` is written to be read by **humans** (may be narrative). Read or update `human-docs\` **only when the user explicitly asks**.
+
+## The `agent-memory\` structure
+
+```
+agent-memory/
+├── index.md                  # main map: exactly four rows
+├── knowledge-base/           # current facts: index.md, one folder per topic, each with index.md
+├── design/                   # why: index.md, global/, <team>/, cross-team/
+├── bots/                     # bot groups: index.md, <group>/index.md, <group>/<bot>/rules.md
+└── outside-memory-in-repo/   # index.md of other repo folders agents may need
+```
+
+- **Index rule:** every folder that holds memory has its own `index.md` from day one, and its parent index links to it. An index describes only the kind of content of its direct children, with a generic **When to read**, never an enumeration of grandchildren. Adding a topic, team, bot, or folder updates only its immediate parent index, never the main map. Exceptions: `design\cross-team\` (linked from each owning team's index), a bot's folder (entry point `rules.md`), a bot group's `Shared\` folder, and a topic's guide folder such as `resources\` (linked from the topic index).
+- **Index tables:** main map `Area | Entry point | What it holds | When to read`; knowledge base `Topic | Index | What it holds | When to read`; knowledge topic `File | What it holds | When to read`; design `Area | Index | What it owns | When to read`; bots `Group | Index | What it holds | When to read`; bot group `Bot | Job | Folder | When to read` plus a **Shared knowledge** section; outside memory `Folder | What it holds | When to read` with repo-root-relative paths.
+- **Design area index** (`design\global\index.md`, `design\<team>\index.md`): sections in this order: `## Memory notes` (links `./memory-notes.md`), optional `## Core docs` (`projectBrief.md`, `systemPatterns.md`), and `## Design summaries` (`Entry | Title | Date | Summary | When to read`). Design memory holds the why only.
+- **Knowledge content rule:** a knowledge file holds only current facts the repo cannot express (purpose, audience, positioning, accounts and their purposes, resource identities, operational interpretation). Anything defined in code or config (routes, limits, prices, settings) is linked, not copied. Never write secret values. Only the owner edits it, or an agent with the owner's approval; automated bots read it but do not edit it. Update it when the facts change. A resources catalog is a topic whose `index.md` is the catalog and whose guides live under `resources\`; keep no copies of live state, dependency maps, or verification history.
+- **Bots** merge changes only to their own folder. `Shared\`, every index, `knowledge-base\`, and `design\` are merged by the owner.
+
+Full rules and index templates: the agentic-ai plugin's [`references/agent-memory-structure.md`](https://github.com/LiorZivi/ZiviDevelopmentMarketplace/blob/main/plugins/agentic-ai/references/agent-memory-structure.md). The plugin's `agent-memory-init` skill scaffolds this structure and repairs gaps.

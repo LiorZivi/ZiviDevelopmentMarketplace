@@ -2,6 +2,16 @@
 
 The single source of truth for what a `Summary_<name>.md` looks like — shared by **both** modes of the `agent-memory-summary` skill. Mode A embeds a real spec and extracts a real plan into this shape; Mode B reverse-engineers the same shape from a code change. The output file is identical either way; only the source of the `## Spec` and `## Plan` content differs.
 
+## Where it lives
+
+Summaries live in the design memory (see [`../../../references/agent-memory-structure.md`](../../../references/agent-memory-structure.md)):
+
+- single-team: `agent-memory\design\<team>\Summary_<name>.md`
+- cross-team: `agent-memory\design\cross-team\Summary_<name>.md`, linked from each owning team's index
+- org-wide: `agent-memory\design\global\Summary_<name>.md`
+
+Each one is registered as a row in the `## Design summaries` table (`| Entry | Title | Date | Summary | When to read |`) of every owning area's `index.md`.
+
 ## The summary file
 
 Write `Summary_<name>.md` with exactly this structure:

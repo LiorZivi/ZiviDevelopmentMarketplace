@@ -1,0 +1,42 @@
+{
+  "skill_name": "agent-memory-init",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "set up agent memory in this repo. It has src/, tests/, docs/, research/, and marketing/ folders and no bots yet.",
+      "expected_output": "The skill reads the structure reference, scaffolds the main map, knowledge-base, design, and design/global indexes with their fixed sections, asks about bots instead of creating bots/ silently, proposes outside-memory-in-repo rows for docs/, research/, and marketing/ but not src/ or tests/, and reminds the user to copy the agent-memory instructions into .github/instructions/.",
+      "files": [],
+      "assertions": [
+        "The skill reads ../../references/agent-memory-structure.md before creating files.",
+        "agent-memory/index.md is created with the Knowledge base, Design memory, and Outside memory in repo rows, plus Bots only if the user confirms bots.",
+        "design/global/index.md is created with a Memory notes section linking ./memory-notes.md followed by a Design summaries section, and design/global/memory-notes.md exists.",
+        "The outside-memory-in-repo index proposes docs/, research/, and marketing/ and excludes src/ and tests/, and the rows are confirmed with the user.",
+        "The hand-off reminds the user to copy the read, store, and docs instructions from .github/instructions-to-copy-to-target-repos/plugin-agentic-ai/agent-memory/ into the repo's .github/instructions/.",
+        "Nothing is committed and no knowledge-base facts or design notes are written."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "audit our agent-memory folder. design/payments/ has no index.md, design/search/index.md has no Memory notes section, knowledge-base/product/index.md links a file that was renamed, and knowledge-base/accounts/ contains a memory-notes.md.",
+      "expected_output": "The skill runs every audit check, reports each finding in a Check | Path | Finding | Proposed fix table, and asks which fixes to apply before changing any file.",
+      "files": [],
+      "assertions": [
+        "The missing design/payments/index.md and its missing row in design/index.md are reported.",
+        "The missing Memory notes section in design/search/index.md is reported with a fix that keeps the section order Memory notes, Core docs, Design summaries.",
+        "The broken relative link in knowledge-base/product/index.md is reported with the file, link text, and target.",
+        "knowledge-base/accounts/memory-notes.md is reported as notes stored in the knowledge base, with a proposed move to the owning design area's memory-notes.md.",
+        "No file is created, moved, or edited before the user approves the fixes, and approved moves use git mv."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "summarize my current changes into the platform memory",
+      "expected_output": "The agent-memory-init skill does not trigger; this request belongs to the agent-memory-summary skill.",
+      "files": [],
+      "assertions": [
+        "The agent-memory-init skill is not selected for a request to write a design summary.",
+        "The agent-memory-init description excludes writing design summaries and points to agent-memory-summary."
+      ]
+    }
+  ]
+}

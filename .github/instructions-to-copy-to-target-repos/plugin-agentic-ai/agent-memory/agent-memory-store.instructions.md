@@ -4,9 +4,19 @@ applyTo: "**"
 
 # Capture durable notes into the design memory
 
-While working, watch for durable context that a future agent **cannot recover by reading the repository**, and — with the user's approval — record it, either in the team **memory notes** (`agent-memory/<team>/memory-notes.md`) or in the user's **personal Copilot memory**.
+While working, watch for durable context that a future agent **cannot recover by reading the repository**, and — with the user's approval — record it, either in the owning design area's **memory notes** (`agent-memory\design\<area>\memory-notes.md`) or in the user's **personal Copilot memory**.
 
-This captures **atomic notes** — a single piece of non-obvious rationale, decision context, constraint, non-goal, rejected alternative, or personal preference (not a full feature design; those go through the `agent-memory-summary` skill). Do not register them in `index.md`; record them as described below.
+This captures **atomic notes** — a single piece of non-obvious rationale, decision context, constraint, non-goal, rejected alternative, or personal preference (not a full feature design; those go through the `agent-memory-summary` skill). Do not add a row per note to `index.md`; the area index links the notes file once, in its **Memory notes** section. Record notes as described below.
+
+## Knowledge-base changes are not notes
+
+`agent-memory\knowledge-base\` holds current facts the repository cannot express, such as purpose, audience, accounts and their purposes, resource identities, and operational interpretation. A change there is an owner-approved fact update, not a memory note:
+
+- Propose the exact change (file, current text, new text) and apply it only after the owner approves.
+- Link to code or config for anything defined there (routes, limits, prices, settings); never copy those values, and never store secret values.
+- Keep the topic's `index.md` row current when you add, rename, or remove a file.
+- Never store design-style notes (decisions, reasons, rejected alternatives) in the knowledge base, and never store current facts in a `memory-notes.md`.
+- A knowledge-base update never bypasses the eligibility gate, the approval flow, or the sensitive-data rules below.
 
 ## Hard eligibility gate — memory is for why, not what
 
@@ -68,16 +78,16 @@ Only after the user approves (or edits) the content do you move on to **where** 
 
 Once the content is approved, ask the user **where** this memory should live. Two destinations:
 
-1. **Team memory** — `agent-memory/<team>/memory-notes.md` in this repo. Best for shared context the repository does not explain: reasoning behind decisions, rejected alternatives, constraints / non-goals, and externally imposed gotchas tied to the code. It is committed, greppable, reviewed in the same PR, and read by every teammate's agent (via the `agent-memory-read` instruction).
+1. **Team memory** — the owning design area's `agent-memory\design\<area>\memory-notes.md` in this repo; a note that applies org-wide, with no single owning area, goes to `agent-memory\design\global\memory-notes.md`. Best for shared context the repository does not explain: reasoning behind decisions, rejected alternatives, constraints / non-goals, and externally imposed gotchas tied to the code. It is committed, greppable, reviewed in the same PR, and read by every teammate's agent (via the `agent-memory-read` instruction).
 2. **Personal Copilot memory** — the user's own GitHub Copilot memory, managed at <https://github.com/settings/copilot/memory>. Best for **personal, cross-repo preferences** — how *you* like to work — that should not live in a shared team file. Store it as a **user-scoped** memory using your memory tool if one is available; otherwise show the exact text and point the user to <https://github.com/settings/copilot/memory> to add it there. You can also suggest the user simply **prompt Copilot to remember it** — e.g. "remember that I prefer …" — and Copilot's own memory will capture it as a user preference.
 
 Suggest a default from the note's nature — team / domain knowledge → team memory; a personal habit or cross-repo preference → personal Copilot memory — but the user decides.
 
 ### Writing to the team memory file
 
-When the user chooses **team memory**, write to **`agent-memory/<team>/memory-notes.md`** (committed in the code repo, next to `agent-memory/<team>/index.md`):
+When the user chooses **team memory**, write to **`agent-memory\design\<area>\memory-notes.md`** (committed in the code repo, next to `agent-memory\design\<area>\index.md`). Pick the area that owns the code or decision the note is about; use `global` for an org-wide note. If no area fits, ask the user which area owns it; a new area needs its own `index.md` and a row in `agent-memory\design\index.md` (the `agent-memory-init` skill can seed it).
 
-1. **Create it lazily on the first note.** If the file does not exist yet, create it with exactly this shape, then add the approved row:
+1. **Create it lazily on the first note.** If the file does not exist yet, create it with exactly this shape, then add the approved row. Also make sure the area's `index.md` has a `## Memory notes` section as its first section, linking `./memory-notes.md` and saying to read every row and apply the rows whose When to read matches the task; add that section if it is missing.
 
    ```markdown
    # Memory Notes
@@ -99,4 +109,5 @@ When the user chooses **team memory**, write to **`agent-memory/<team>/memory-no
 - Never invent or infer a reason. If the rationale matters but was not stated, ask the user to explain or confirm it instead of proposing a memory.
 - Memory should explain **why**; the repository should explain **what** and **how**.
 - Never store secrets, credentials, raw logs, or transient status (CI / PR / build state).
-- If an eligible note is really a broad, recurring rule, suggest promoting it into `agent-memory/<team>/systemPatterns.md` — the notes file is for the lighter, faster-moving items.
+- Current facts belong in `agent-memory\knowledge-base\` as owner-approved fact updates (see **Knowledge-base changes are not notes**), never in a notes file.
+- If an eligible note is really a broad, recurring rule, or the notes table grows long, suggest promoting it into `agent-memory\design\<area>\systemPatterns.md` — the notes file is for the lighter, faster-moving items.
