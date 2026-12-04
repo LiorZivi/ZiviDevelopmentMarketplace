@@ -1,6 +1,6 @@
 ---
-name: agent-memory-drift
-description: "Re-validate a single committed memory design summary (a Summary file under agent-memory/) against the current code, and report whether the code has drifted from the recorded design. It classifies drift as architecture drift (the code still meets the spec, but the recorded architecture is stale) or spec drift (the code no longer does what the spec requires), and reports it with cited code evidence for a human to approve — never committing, never opening a PR, never editing the spec half on its own. Use this whenever someone wants to check a design summary against the implementation: 'check this summary for drift', 'has the auth service drifted from its memory summary', 'is the architecture in this summary still accurate', 'audit or validate this design summary against the code', 'reconcile the memory with reality', or a periodic freshness check of a committed summary. Assesses one summary per run; never auto-fixes code and never opens a pull request."
+name: agent-memory-summary-drift
+description: "Re-validate a single committed memory design summary (a Summary file under agent-memory/design/) against the current code, and report whether the code has drifted from the recorded design. It classifies drift as architecture drift (the code still meets the spec, but the recorded architecture is stale) or spec drift (the code no longer does what the spec requires), and reports it with cited code evidence for a human to approve — never committing, never opening a PR, never editing the spec half on its own. Use this whenever someone wants to check a design summary against the implementation: 'check this summary for drift', 'has the auth service drifted from its memory summary', 'is the architecture in this summary still accurate', 'audit or validate this design summary against the code', 'reconcile the memory with reality', or a periodic freshness check of a committed summary. Assesses one summary per run; never auto-fixes code and never opens a pull request."
 ---
 
 # Memory Drift Check
@@ -11,7 +11,7 @@ It is the **continuous** counterpart to the one-time drift check the `agent-memo
 
 ## Input
 
-- **summary** (required) — the path to one committed `agent-memory/<team>/Summary_<name>.md`. One summary per run (sweeping a whole memory is out of scope). If the user names a team or feature instead of a path, locate the matching summary under `agent-memory/<team>/` and confirm.
+- **summary** (required) — the path to one committed `Summary_<name>.md` in the design memory: `agent-memory\design\<team>\`, `agent-memory\design\cross-team\`, or `agent-memory\design\global\`. One summary per run (sweeping a whole memory is out of scope). If the user names a team or feature instead of a path, start at `agent-memory\design\index.md`, open the matching area's `index.md`, find the summary in its **Design summaries** section (cross-team rows link into `design\cross-team\`), and confirm.
 
 ## Workflow
 
