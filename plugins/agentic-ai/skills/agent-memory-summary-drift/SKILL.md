@@ -1,5 +1,5 @@
 ---
-name: agent-memory-drift
+name: agent-memory-summary-drift
 description: "Re-validate a single committed memory design summary (a Summary file under agent-memory/design/) against the current code, and report whether the code has drifted from the recorded design. It classifies drift as architecture drift (the code still meets the spec, but the recorded architecture is stale) or spec drift (the code no longer does what the spec requires), and reports it with cited code evidence for a human to approve — never committing, never opening a PR, never editing the spec half on its own. Use this whenever someone wants to check a design summary against the implementation: 'check this summary for drift', 'has the auth service drifted from its memory summary', 'is the architecture in this summary still accurate', 'audit or validate this design summary against the code', 'reconcile the memory with reality', or a periodic freshness check of a committed summary. Assesses one summary per run; never auto-fixes code and never opens a pull request."
 ---
 

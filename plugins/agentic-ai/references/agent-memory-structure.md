@@ -1,6 +1,6 @@
 # Agent memory structure
 
-The single source of truth for how a repo lays out its `agent-memory\` folder. The agentic-ai plugin's instructions (`agent-memory-read`, `agent-memory-store`, `docs`) and skills (`agent-memory-summary`, `agent-memory-drift`, `agent-memory-init`) all follow this document. It is generic: the example topics, teams, and bot groups below are illustrative, and each repo fills in its own.
+The single source of truth for how a repo lays out its `agent-memory\` folder. The agentic-ai plugin's instructions (`agent-memory-read`, `agent-memory-store`, `docs`) and skills (`agent-memory-summary`, `agent-memory-summary-drift`, `agent-memory-init`) all follow this document. It is generic: the example topics, teams, and bot groups below are illustrative, and each repo fills in its own.
 
 ## The tree
 
@@ -229,7 +229,7 @@ Typical rows: research reports, marketing material, experiments, human docs, and
 | Area | Who edits | How |
 |------|-----------|-----|
 | `knowledge-base\` | The owner, or an agent with the owner's approval | Propose the exact change; apply it only after approval. Bots read it but never edit it. |
-| `design\` | Agents, with the user's approval | Notes through `agent-memory-store`; summaries through `agent-memory-summary`; architecture fixes through `agent-memory-drift`. |
+| `design\` | Agents, with the user's approval | Notes through `agent-memory-store`; summaries through `agent-memory-summary`; architecture fixes through `agent-memory-summary-drift`. |
 | `bots\<group>\<bot>\` | That bot | The only place a bot may merge changes. |
 | `bots\<group>\Shared\` and every `index.md` | The owner, or an agent with the owner's approval | Bots may propose changes; the owner merges them. |
 | `outside-memory-in-repo\index.md` | The owner, or an agent with approval | Update a row when a listed folder is added, renamed, or removed. |

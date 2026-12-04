@@ -19,7 +19,7 @@ Analyzes an Azure DevOps/GitHub pull request, branch diff, commit range, or loca
 ### agent-memory-summary
 Records a finished or shipped change as one durable `Summary_<name>.md` entry in a team's design memory under `agent-memory\design\<team>\`, in a fixed spec+plan format. Works from an `/architect` design (`spec.md` + `plan.md`) or straight from a code change (working-tree edits, a PR, or a commit range vs `main`). Files single-team, cross-team (`design\cross-team\`), and org-wide (`design\global\`) summaries, registers them in the **Design summaries** section of each owning area index, seeds a missing team area (after you confirm its name), and leaves everything uncommitted for the same PR as the code.
 
-### agent-memory-drift
+### agent-memory-summary-drift
 Re-validates one committed design summary against the current code and reports whether the code has drifted from the recorded design — classified as **architecture drift** (the design notes are stale) or **spec drift** (the code no longer meets the intent), with cited evidence. Human-gated: never commits, never opens a PR, and never edits the spec half on its own. Shares one compare engine with `agent-memory-summary`.
 
 ### agent-memory-init
@@ -97,10 +97,10 @@ trigger pr-explainer for PR 41
 /zivi-development-marketplace:agent-memory-summary summarize my current changes into the platform memory
 ```
 
-### agent-memory-drift — check a design summary against the code
+### agent-memory-summary-drift — check a design summary against the code
 
 ```
-/zivi-development-marketplace:agent-memory-drift check agent-memory/design/platform/Summary_RetryBudget.md for drift
+/zivi-development-marketplace:agent-memory-summary-drift check agent-memory/design/platform/Summary_RetryBudget.md for drift
 ```
 
 ### agent-memory-init — scaffold or repair the memory structure
@@ -122,7 +122,7 @@ trigger pr-explainer for PR 41
 | `ramp-up` presentation | `./output/ramp-up/{Topic}.pptx` | Python 3 |
 | `pr-explainer` standalone HTML | `./output/{ChangeName}-PR-Explainer.html` | Python 3 recommended |
 | `agent-memory-summary` record | `agent-memory\design\<team>\Summary_<name>.md` (+ `index.md` row) | Nothing |
-| `agent-memory-drift` report | Drift verdict in chat (+ optional staged architecture-section edit) | Nothing |
+| `agent-memory-summary-drift` report | Drift verdict in chat (+ optional staged architecture-section edit) | Nothing |
 | `agent-memory-init` scaffold or audit | `agent-memory\` indexes (scaffold), or an audit table in chat (+ approved fixes) | Nothing |
 
 ## Always-on agent-memory instructions (optional)
@@ -133,7 +133,7 @@ trigger pr-explainer for PR 41
 - `agent-memory-store.instructions.md` — grade signals and capture durable notes into the owning area's `design\<area>\memory-notes.md` (org-wide notes in `design\global\`), with knowledge-base edits kept as owner-approved fact updates
 - `docs.instructions.md` — conventions for writing `agent-memory\` docs, a compact version of the structure, and the rule to leave `human-docs\` alone unless asked
 
-They live in this marketplace repo under `.github\instructions-to-copy-to-target-repos\plugin-agentic-ai\agent-memory\`. The read and store instructions apply repo-wide (`applyTo: "**"`); the docs instruction applies to `agent-memory/**` and `human-docs/**`. Plugins can't ship auto-applying instructions, so a `/plugin install` delivers the **skills** (`architect`, `simplified-architect`, `ramp-up`, `pr-explainer`, `agent-memory-summary`, `agent-memory-drift`, `agent-memory-init`); copying these instruction files is the manual, opt-in step for the read/store behaviors. `agent-memory-init` reminds you to do it when it scaffolds a repo.
+They live in this marketplace repo under `.github\instructions-to-copy-to-target-repos\plugin-agentic-ai\agent-memory\`. The read and store instructions apply repo-wide (`applyTo: "**"`); the docs instruction applies to `agent-memory/**` and `human-docs/**`. Plugins can't ship auto-applying instructions, so a `/plugin install` delivers the **skills** (`architect`, `simplified-architect`, `ramp-up`, `pr-explainer`, `agent-memory-summary`, `agent-memory-summary-drift`, `agent-memory-init`); copying these instruction files is the manual, opt-in step for the read/store behaviors. `agent-memory-init` reminds you to do it when it scaffolds a repo.
 
 ## Structure
 
@@ -156,7 +156,7 @@ agentic-ai/
 │   │   ├── SKILL.md
 │   │   └── references/
 │   │       └── summary-format.md
-│   ├── agent-memory-drift/
+│   ├── agent-memory-summary-drift/
 │   │   ├── SKILL.md
 │   │   └── references/
 │   │       ├── compare-summary-to-code.md
