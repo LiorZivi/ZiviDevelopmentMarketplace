@@ -19,7 +19,7 @@
       "name": "agentic-ai",
       "source": "./plugins/agentic-ai",
       "description": "Agentic engineering plugin with complex and simplified architecture planning, workspace-grounded onboarding, agent-memory workflows, and visual HTML explainers for PRs and local code changes.",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "tags": ["architecture", "planning", "onboarding", "ramp-up", "memory", "agent-memory", "spec", "agents", "pull-requests", "code-review", "html"]
     },
     {
