@@ -61,9 +61,9 @@ agent-memory/
 
 ## Cross-links
 
-- Link to another area or knowledge topic through its `index.md`, never to the files inside it, so it can reorganize its files without breaking other areas.
-- Link files directly only within one area or topic.
-- Exception: design areas link their `design\cross-team\` summaries directly (the entry-point exception above).
+- Link to the exact file you mean, so every reader lands on the same file. A hop through an index leaves the choice of file to the reader, and two agents can choose differently.
+- Link to an index only when you mean the whole area or topic.
+- When you move or rename a file, fix every link to it in the same change, then check that every relative link under `agent-memory\` still resolves.
 
 ## Main map: `agent-memory\index.md`
 
