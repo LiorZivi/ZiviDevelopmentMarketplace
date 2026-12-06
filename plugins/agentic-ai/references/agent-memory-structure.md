@@ -13,8 +13,9 @@ agent-memory/
 │   │   ├── index.md                # File | What it holds | When to read
 │   │   └── overview.md
 │   ├── production/                 # example topic: a resources catalog
-│   │   ├── index.md                # the catalog
-│   │   └── resources/              # optional guides, linked from the catalog
+│   │   ├── index.md                # routes to subject subfolders
+│   │   └── platform/               # example subject: catalog files and guides side by side
+│   │       └── index.md
 │   ├── accounts/                   # example topic
 │   │   └── index.md
 │   └── social/                     # example topic with a sub-topic
@@ -55,9 +56,14 @@ agent-memory/
   - `design\cross-team\`: each summary is linked from the index of every owning team.
   - `bots\<group>\<bot>\`: the entry point is `rules.md`, linked from the group index.
   - `bots\<group>\Shared\`: its files are linked from the group index's **Shared knowledge** section.
-  - A knowledge topic's guide folder (such as `production\resources\`): its guides are linked from the topic index.
 - Index links are relative and use forward slashes (`./design/index.md`). Prose uses root-relative Windows paths (`agent-memory\design\index.md`).
 - Folder names are lowercase kebab-case unless the repo already uses another name for a group (such as `Shared\`).
+
+## Cross-links
+
+- Link to the exact file you mean, so every reader lands on the same file. A hop through an index leaves the choice of file to the reader, and two agents can choose differently.
+- Link to an index only when you mean the whole area or topic.
+- When you move or rename a file, fix every link to it in the same change, then check that every relative link under `agent-memory\` still resolves.
 
 ## Main map: `agent-memory\index.md`
 
@@ -113,7 +119,7 @@ One subfolder per topic. A topic may have sub-topics, each a subfolder with its 
 - Edited only by the owner, or by an agent with the owner's approval. Automated bots read it but do not edit it.
 - Update a fact when it changes, and keep the topic index row current when a file is added, renamed, or removed.
 - No design-style notes (why, decisions, rejected alternatives); those belong in `design\`.
-- A resources catalog (for example production resources) is just a topic: its `index.md` is the catalog, and optional guides live under `resources\`. Load guides selectively. Keep identities, purpose, access method, and reading triggers in the catalog. No copies of live state, no code dependency maps, no verification history.
+- A resources catalog (for example production resources) is just a topic: its `index.md` routes to subject subfolders (sub-topics), each with its own `index.md`. In a subfolder, catalog files (identities, purpose, access method) and the interpretation guides for the same resources sit side by side, so an investigation finds both. Load guides selectively. No copies of live state, no code dependency maps, no verification history.
 
 ## Design memory: `agent-memory\design\`
 
