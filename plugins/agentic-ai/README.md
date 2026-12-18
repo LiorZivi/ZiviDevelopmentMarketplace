@@ -34,16 +34,16 @@ All agent-memory skills and instructions share one layout, defined in [`referenc
 ```
 agent-memory/
 ├── index.md                  # main map: exactly four rows
-├── knowledge-base/           # current facts the code cannot express, one folder per topic
-├── design/                   # why: global/, <team>/ (index, memory notes, summaries), cross-team/
+├── knowledge-base/           # current facts and their reasons, one folder per topic
+├── design/                   # feature designs and decision notes: global/, <team>/ (index, memory notes, summaries), cross-team/
 ├── bots/                     # bot groups, each bot's rules.md, shared knowledge
 └── outside-memory-in-repo/   # index of other repo folders agents may need
 ```
 
 - Every folder that holds memory has its own `index.md`, linked from its parent. An index describes only the kind of content of its children, so adding a topic, team, bot, or folder updates only its immediate parent index, never the main map.
-- The **knowledge base** holds current facts the repo cannot express and links to code for anything the code defines. Only the owner edits it, or an agent with the owner's approval.
-- The **design memory** holds the why: design summaries and memory notes. Every design area index has the sections **Memory notes**, optional **Core docs**, and **Design summaries**, in that order.
-- **Bots** merge changes only to their own folder; shared files, indexes, the knowledge base, and the design memory are merged by the owner.
+- The **knowledge base** holds how things are now, and why: broad, cross-feature, self-contained current facts with their reasons, the reasoning the code cannot show. It links to code for anything the code defines and never links to a design summary. Coding agents keep it true as part of their work: when a change makes a fact wrong, or they find a fact that conflicts with the code or the live behavior, they fix it in the same change without asking for approval first; the pull request review is the check.
+- The **design memory** holds design summaries (the design and decisions of one feature as it shipped, which may link to the knowledge base) and memory notes (single decisions with their reasons, scoped by **When to read**). Every design area index has the sections **Memory notes**, optional **Core docs**, and **Design summaries**, in that order.
+- **Bots** merge changes only to their own folder and only read the knowledge base, reporting a wrong fact instead of editing it; shared files, indexes outside the knowledge base, and the design memory are merged by the owner.
 
 ## Prerequisites
 
@@ -129,8 +129,8 @@ trigger pr-explainer for PR 41
 
 `agent-memory-read`, `agent-memory-notes-write`, and `agent-memory-write` ship as **instructions**, not skills — so they apply **automatically** rather than being invoked. To use them, copy these files into a target repo's `.github\instructions\` (for example `.github\instructions\plugin-agentic-ai\agent-memory\`):
 
-- `agent-memory-read.instructions.md` — start at `agent-memory\index.md` and follow the matching rows: design memory (each area's memory notes, then matching summaries) before planning or changing code, the knowledge base for current facts, and the bots and outside-memory indexes when relevant
-- `agent-memory-notes-write.instructions.md` — grade signals and capture durable notes into the owning area's `design\<area>\memory-notes.md` (org-wide notes in `design\global\`), with knowledge-base edits kept as owner-approved fact updates
+- `agent-memory-read.instructions.md` — start at `agent-memory\index.md` and follow the matching rows: design memory (each area's memory notes, then matching summaries) before planning or changing code, the knowledge base for current facts and their reasons (fixing a wrong fact in the same change), and the bots and outside-memory indexes when relevant
+- `agent-memory-notes-write.instructions.md` — grade signals and capture durable notes into the owning area's `design\<area>\memory-notes.md` (org-wide notes in `design\global\`), while current facts and their reasons go straight into the knowledge base in the same change
 - `agent-memory-write.instructions.md` — conventions for writing `agent-memory\` docs, a compact version of the structure, and the rule to leave `human-docs\` alone unless asked
 
 They live in this marketplace repo under `.github\instructions-to-copy-to-target-repos\plugin-agentic-ai\agent-memory\`. The read and notes-write instructions apply repo-wide (`applyTo: "**"`); the docs instruction applies to `agent-memory/**` and `human-docs/**`. Plugins can't ship auto-applying instructions, so a `/plugin install` delivers the **skills** (`architect`, `simplified-architect`, `ramp-up`, `pr-explainer`, `agent-memory-summary`, `agent-memory-summary-drift`, `agent-memory-init`); copying these instruction files is the manual, opt-in step for the read/store behaviors. `agent-memory-init` reminds you to do it when it scaffolds a repo.

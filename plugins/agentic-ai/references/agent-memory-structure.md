@@ -7,7 +7,7 @@ The single source of truth for how a repo lays out its `agent-memory\` folder. T
 ```
 agent-memory/
 ├── index.md                        # main map: exactly four rows
-├── knowledge-base/                 # current facts (what is true now)
+├── knowledge-base/                 # current facts and their reasons (how things are now, and why)
 │   ├── index.md                    # Topic | Index | What it holds | When to read
 │   ├── product/                    # example topic
 │   │   ├── index.md                # File | What it holds | When to read
@@ -22,7 +22,7 @@ agent-memory/
 │       ├── index.md
 │       └── personas/
 │           └── index.md
-├── design/                         # design memory (why)
+├── design/                         # design memory: feature designs and decision notes
 │   ├── index.md                    # Area | Index | What it owns | When to read
 │   ├── global/                     # org-wide, no single owning team
 │   │   ├── index.md
@@ -76,8 +76,8 @@ Start here. Follow every row whose When to read matches your task, and only thos
 
 | Area | Entry point | What it holds | When to read |
 |------|-------------|---------------|--------------|
-| Knowledge base | [knowledge-base/index.md](./knowledge-base/index.md) | Current facts (what is true now) about the product, production resources and identities, accounts, and channels. | Before production work (investigations, deployments, configuration changes) and any work that depends on current facts the code does not state. |
-| Design memory | [design/index.md](./design/index.md) | Design summaries of shipped features, and notes on past decisions and their reasons. | Before planning or changing code. |
+| Knowledge base | [knowledge-base/index.md](./knowledge-base/index.md) | Current facts and their reasons (how things are now, and why) about the product, production resources and identities, accounts, and channels. | Before production work (investigations, deployments, configuration changes) and any work that depends on current facts the code does not state. |
+| Design memory | [design/index.md](./design/index.md) | Design summaries (the design and decisions of one shipped feature each), and notes on single decisions and their reasons. | Before planning or changing code. |
 | Bots | [bots/index.md](./bots/index.md) | Rules, routines, and state of the automated bots. | When work involves the bots or their output. |
 | Outside memory in repo | [outside-memory-in-repo/index.md](./outside-memory-in-repo/index.md) | Other repo folders outside agent-memory: reports, marketing material, experiments, human docs, media. | When the task needs material from those folders. |
 ```
@@ -89,7 +89,7 @@ Start here. Follow every row whose When to read matches your task, and only thos
 ```markdown
 # Knowledge base
 
-Current facts the repository cannot express. Open the topics whose When to read matches your task.
+How things are now, and why: current facts and the reasons the code cannot show. Open the topics whose When to read matches your task.
 
 | Topic | Index | What it holds | When to read |
 |-------|-------|---------------|--------------|
@@ -113,17 +113,23 @@ One subfolder per topic. A topic may have sub-topics, each a subfolder with its 
 
 ### Knowledge content rule
 
-- Holds only current facts the repo cannot express: purpose, audience, positioning, accounts and their purposes, resource identities, and operational interpretation.
+- Holds how things are now, **and why**: broad, cross-feature, self-contained current facts with their reasons, the reasoning the code cannot show. Typical facts: purpose, audience, positioning, accounts and their purposes, resource identities, and operational interpretation.
+- Self-contained: a knowledge file states each fact and its reason itself and never links to a design summary. A design summary may link to the knowledge base, never the other way around.
 - Anything defined in code or config (routes, limits, prices, settings) is **linked**, not copied.
 - Never secret values: no connection strings, keys, tokens, or passwords.
-- Edited only by the owner, or by an agent with the owner's approval. Automated bots read it but do not edit it.
-- Update a fact when it changes, and keep the topic index row current when a file is added, renamed, or removed.
-- No design-style notes (why, decisions, rejected alternatives); those belong in `design\`.
+- Coding agents keep it true as part of their work. When a change makes a fact wrong, or an agent finds a fact that conflicts with the code or the live behavior, the agent fixes the knowledge base in the same change, without asking for approval first; the pull request review is the check.
+- Automated bots only read it. A bot reports a wrong fact instead of editing it.
+- Keep the topic index row current when a file is added, renamed, or removed.
+- One feature's design and decisions belong in a design summary, and a single decision scoped to a task in a memory note, both under `design\`.
 - A resources catalog (for example production resources) is just a topic: its `index.md` routes to subject subfolders (sub-topics), each with its own `index.md`. In a subfolder, catalog files (identities, purpose, access method) and the interpretation guides for the same resources sit side by side, so an investigation finds both. Load guides selectively. No copies of live state, no code dependency maps, no verification history.
 
 ## Design memory: `agent-memory\design\`
 
-Design memory stays **why** only: decisions and their reasons, rejected alternatives, constraints, and non-goals. The eligibility gate in `agent-memory-notes-write` applies to every note.
+Design memory holds each feature's design and decisions, and the memory notes:
+
+- A **design summary** records the design and decisions of one specific feature as it shipped, written from its spec and plan with the `agent-memory-summary` skill. It may link to the knowledge base; the knowledge base never links to it.
+- A **memory note** records a single decision with its reason (or a rejected alternative, constraint, or non-goal), scoped by **When to read**. The eligibility gate in `agent-memory-notes-write` applies to every note.
+- Broad, cross-feature current facts and their reasons belong in the knowledge base, not here.
 
 ### Design index
 
@@ -234,20 +240,20 @@ Typical rows: research reports, marketing material, experiments, human docs, and
 
 | Area | Who edits | How |
 |------|-----------|-----|
-| `knowledge-base\` | The owner, or an agent with the owner's approval | Propose the exact change; apply it only after approval. Bots read it but never edit it. |
+| `knowledge-base\` (its indexes included) | Coding agents, as part of their work | Fix a wrong or conflicting fact in the same change, without asking for approval first; the pull request review is the check. Bots only read it and report a wrong fact. |
 | `design\` | Agents, with the user's approval | Notes through `agent-memory-notes-write`; summaries through `agent-memory-summary`; architecture fixes through `agent-memory-summary-drift`. |
 | `bots\<group>\<bot>\` | That bot | The only place a bot may merge changes. |
-| `bots\<group>\Shared\` and every `index.md` | The owner, or an agent with the owner's approval | Bots may propose changes; the owner merges them. |
+| `bots\<group>\Shared\` and every `index.md` outside `knowledge-base\` | The owner, or an agent with the owner's approval | Bots may propose changes; the owner merges them. |
 | `outside-memory-in-repo\index.md` | The owner, or an agent with approval | Update a row when a listed folder is added, renamed, or removed. |
 
-A bot may merge changes only to its own folder. `Shared\`, every index, `knowledge-base\`, and `design\` are merged by the owner.
+A bot may merge changes only to its own folder. It proposes changes to `Shared\`, every index outside `knowledge-base\`, and `design\` for the owner to merge, and it never edits `knowledge-base\`.
 
 ## How memory is read and captured
 
 - **Read** (`agent-memory-read` instruction): start at the main map; follow the rows whose When to read matches. For design, read `design\index.md`, always `design\global\`, then each area the task touches: its Memory notes (all rows, apply the matching ones), then the matching summaries, then the optional core docs. For facts, read `knowledge-base\index.md`, then the topic index, then only the matching files, and verify code-defined facts against the code.
 - **Capture notes** (`agent-memory-notes-write` instruction): grade signals, ask before saving, then write the approved row to the owning area's `design\<area>\memory-notes.md` (org-wide notes to `design\global\memory-notes.md`). Creating a notes file also adds the area index's **Memory notes** section if missing.
 - **Record summaries** (`agent-memory-summary` skill): write `Summary_<name>.md` into `design\<team>\`, `design\cross-team\`, or `design\global\`, and upsert its row in the **Design summaries** section of each owning area index.
-- **Update facts**: knowledge-base changes are owner-approved fact updates, not notes.
+- **Update facts**: when a change makes a knowledge-base fact wrong, or an agent finds a fact that conflicts with the code or the live behavior, the coding agent fixes the fact and its reason in the same change, without asking first; the pull request review is the check. These are fact updates, not notes. Bots report a wrong fact instead.
 - **Scaffold or repair** (`agent-memory-init` skill): create this structure in a new repo, or audit an existing one and fix gaps with approval.
 
 ## Adding things
