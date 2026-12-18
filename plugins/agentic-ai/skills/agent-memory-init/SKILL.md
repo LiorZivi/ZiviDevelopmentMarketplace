@@ -40,7 +40,7 @@ Create the agent-memory structure in a new repo, or audit an existing one and fi
 Used by Mode A, by Mode B fixes, and on request. Confirm the name with the user first (kebab-case folder, display name for the row), and describe the area's kind of content, not its future files.
 
 - **Design area** → `agent-memory\design\<team>\index.md` (fixed sections; add `## Core docs` only when the user supplies `projectBrief.md` or `systemPatterns.md`), `memory-notes.md` (standard empty table), and one row in `agent-memory\design\index.md`.
-- **Knowledge topic** → `agent-memory\knowledge-base\<topic>\index.md` (a one-sentence scope and an empty `File | What it holds | When to read` table) and one row in `agent-memory\knowledge-base\index.md`. A sub-topic gets its own `index.md` and a row in its topic index. Leave facts to the owner.
+- **Knowledge topic** → `agent-memory\knowledge-base\<topic>\index.md` (a one-sentence scope and an empty `File | What it holds | When to read` table) and one row in `agent-memory\knowledge-base\index.md`. A sub-topic gets its own `index.md` and a row in its topic index. Do not write facts; coding agents add them as part of their work.
 - **Bot group** → `agent-memory\bots\<group>\index.md` and one row in `agent-memory\bots\index.md`. If `bots\` does not exist yet, also create `bots\index.md` and add the Bots row to the main map.
 
 ## Mode B: audit and repair
@@ -54,7 +54,7 @@ Run every check, then report before changing anything.
 5. **Indexes that skip a level.** An index links only its direct children (plus `../cross-team/` summaries from a team index). A link to a grandchild means the index enumerates content it should only describe.
 6. **Broken relative links.** Every relative markdown link in every file under `agent-memory\` resolves to an existing file or folder (ignore `#anchors`, `http(s):`, and `mailto:`). Compare paths case-sensitively against the files git tracks: a Windows disk hides a wrong-case link that is broken on GitHub. Report the file, the link text, and the target.
 7. **Design area indexes.** Each `design\global\index.md` and `design\<team>\index.md` has `## Memory notes` linking an existing `./memory-notes.md`, optional `## Core docs`, then `## Design summaries` with the `Entry | Title | Date | Summary | When to read` table, in that order. Every `Summary_*.md` in the area is registered in its table, and every cross-team summary is registered by each owning team.
-8. **Notes in the knowledge base.** Under `knowledge-base\`: a `memory-notes.md`, a `Summary_*.md`, a `Date | Note | When to read | Confidence` table, or rationale content (decisions and their reasons, rejected alternatives). Propose moving each to the owning area's `design\<area>\memory-notes.md`.
+8. **Design content in the knowledge base.** Under `knowledge-base\`: a `memory-notes.md`, a `Summary_*.md`, a `Date | Note | When to read | Confidence` table, a record of one feature's design and decisions, or a link to a design summary. The reasons behind current facts belong in the knowledge base and are not findings. Propose moving notes to the owning area's `design\<area>\memory-notes.md` and a feature's design to the owning area's design summaries. Report a link to a design summary so the knowledge file can state the fact and its reason itself; this skill does not write that fact.
 9. **Secrets.** Anything that looks like a secret value (connection string, key, token, password) anywhere under `agent-memory\`. Report the file and line only; never print the value.
 
 **Report** one table: `Check | Path | Finding | Proposed fix`, grouped by check, with a count per check. Then ask the user which fixes to apply: all, a chosen subset, or none.
@@ -63,7 +63,7 @@ Run every check, then report before changing anything.
 
 - Create missing indexes and sections from the reference templates; add missing rows to parent indexes; fix links whose target clearly moved.
 - Move folders and files with `git mv` so history is kept. Never delete content; flag anything that would be lost.
-- For notes found in the knowledge base, move the rows only after the user confirms the owning area; never rewrite their text.
+- For notes or feature designs found in the knowledge base, move them only after the user confirms the owning area; never rewrite their text.
 - For secrets, tell the user to remove the value and rotate it; do not edit or echo it.
 - Re-run all checks after the fixes and report what remains.
 
@@ -75,5 +75,5 @@ List every file created, moved, or edited, the remaining findings, and (in Mode 
 
 - Never overwrite an existing file; add missing sections or rows in place.
 - Never invent teams, topics, bots, folders, or descriptions. Propose, then confirm with the user.
-- Never write knowledge-base facts, design notes, design summaries, or bot rules. Those belong to the owner, the `agent-memory-notes-write` instruction, the `agent-memory-summary` skill, and the bots.
+- Never write knowledge-base facts, design notes, design summaries, or bot rules. Those belong to coding agents as part of their work, the `agent-memory-notes-write` instruction, the `agent-memory-summary` skill, and the bots.
 - Keep each index describing only the kind of content of its children, so later additions update only the immediate parent index.

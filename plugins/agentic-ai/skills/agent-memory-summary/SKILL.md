@@ -7,6 +7,8 @@ description: "Record a finished or shipped change as one durable Summary_<name>.
 
 Turn a finished change into one durable **`Summary_<name>.md`** entry in a team's **design memory** — a fixed **spec + plan** combination that future engineers and agents rely on. It pairs the **full product spec** (the durable "why" and "what") with the plan's **high-level design** — never the tactical phases/steps, which go stale the moment the work ships.
 
+A summary holds the design and decisions of **one** specific feature as it shipped. Broad, cross-feature current facts and their reasons belong in the knowledge base (`agent-memory\knowledge-base\`), not in a summary: a summary may link to a knowledge-base file, but the knowledge base never links to a summary.
+
 The design memory lives under `agent-memory\design\` and follows the agentic-ai structure reference, [`../../references/agent-memory-structure.md`](../../references/agent-memory-structure.md): `design\index.md` lists `global` and each team area, and each area's `index.md` has the fixed sections `## Memory notes`, optional `## Core docs`, and `## Design summaries`.
 
 There are two ways to feed the skill, both producing the **same** `Summary_<name>.md` structure:
